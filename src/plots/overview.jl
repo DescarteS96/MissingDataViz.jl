@@ -53,6 +53,8 @@ function plot_missing_overview(df::DataFrame;
                               layout::Symbol=:horizontal,
                               threshold::Union{Nothing,Float64}=nothing,
                               show_correlation_values::Union{Bool,Symbol}=:auto)
+    validate_dataframe(df)
+
     # Validate layout parameter
     if !(layout in [:horizontal, :vertical])
         error("layout must be :horizontal or :vertical")

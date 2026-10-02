@@ -49,7 +49,7 @@ using CairoMakie
         fig_single = plot_missing_correlation(df_single)
         @test fig_single isa Figure
     end
-    
+
     @testset "plot_missing_overview" begin
         fig = plot_missing_overview(df_test)
         @test fig isa Figure
@@ -57,8 +57,19 @@ using CairoMakie
         df_single = DataFrame(X = [1, missing, 3])
         fig_single = plot_missing_overview(df_single)
         @test fig_single isa Figure
+
+        # Regression test: validate_dataframe was missing from this
+        # function, unlike bars/correlation/matrix. A non-DataFrame
+        # argument is rejected by Julia's own dispatch (df::DataFrame
+        # in the signature) before the function body runs, so that
+        # case raises MethodError here rather than ArgumentError.
+        # The case validate_dataframe actually protects against is an
+        # empty DataFrame, which does pass type dispatch.
+        @test_throws MethodError plot_missing_overview([1, 2, 3])
+        df_empty = DataFrame()
+        @test_throws InvalidDataFrameError plot_missing_overview(df_empty)
     end
-    
+
     @testset "Plot Performance" begin
         using Random
         Random.seed!(42)
