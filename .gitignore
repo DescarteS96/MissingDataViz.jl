@@ -48,3 +48,4 @@ test_output_*.png
 *.docx
 paper_review.md
 Manifest.toml.backup*
+paper_1.md
